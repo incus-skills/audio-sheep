@@ -1,0 +1,66 @@
+# MCP Server Configurations
+# Each server is available to the profiles listed in `profiles`.
+# The orchestrator (parent) sees NONE of these.
+
+servers:
+  audio-analyzer-rs:
+    command: "audio-analyzer-rs"
+    args: ["serve"]
+    profiles: [analyst, critic]
+    notes: "Pure Rust, <1% context window. Spectral, harmonic, rhythm, timbre, structural."
+
+  mcp-music-analysis:
+    command: "python"
+    args: ["-m", "mcp_music_analysis.server"]
+    profiles: [analyst]
+    notes: "librosa-based. Beat/tempo, MFCC, spectral centroid, onset detection."
+
+  mixx-dj-mcp:
+    command: "mixx-dj-mcp"
+    args: ["--osc-port", "17382"]
+    profiles: [analyst, performer]
+    read_only_profiles: [analyst]
+    notes: "40+ tools. OSC bridge to Mixxx. The primary DJ surface."
+
+  mixxx-mcp-bridge:
+    command: "mixxx-mcp-bridge"
+    args: []
+    profiles: [performer]
+    notes: "Lighter. MIDI SysEx. Loops, hotcues, state read-back."
+
+  sclang-mcp:
+    command: "sclang-mcp"
+    args: ["--sc-path", "/Applications/SuperCollider"]
+    profiles: [renderer, critic]
+    notes: "Offline render (sc_render) + realtime (sc_play). macOS/Linux."
+
+  sc-repl-mcp:
+    command: "sc-repl-mcp"
+    args: []
+    profiles: [critic]
+    notes: "Most granular. compare tool for A/B checks. tree-sitter validation."
+
+  ace-step:
+    command: "python"
+    args: ["-m", "ace_step.mcp_server"]
+    profiles: [renderer]
+    notes: "Local DiT decoder, 4B. LoRA training/inference. THE MELT. Requires 3090+."
+
+  audio-studio-mcp:
+    command: "audio-studio-mcp"
+    args: []
+    profiles: [renderer]
+    notes: "Stable Audio 3. Generate, edit, process. Local, no cloud."
+
+  audio-analysis-mcp:
+    command: "audio-analysis-mcp"
+    args: []
+    profiles: [critic, navigator]
+    notes: "Fingerprint, formants, compare, diff, onsets, batch."
+
+  # TO BE BUILT:
+  # vae-mcp:
+  #   command: "python"
+  #   args: ["-m", "vae_mcp.server"]
+  #   profiles: [navigator, analyst]
+  #   notes: "VAE encode/decode, z-distance, centroid. The state space interface."

@@ -1,0 +1,35 @@
+# Version pinning
+# Records the external sources this project was seeded from.
+
+project: audio-sheep
+seeded: 2026-12-15
+provisioning_script: v3.0.0
+
+meta_oe:
+  source: incus-skills/operational-method-ecology
+  relationship: lateral (not parent)
+  function: destination for cross-domain lessons
+  export: meta/FEEDBACK.md
+
+policies:
+  heredoc:
+    source: incus-skills/skills-development
+    revision: 2.0.0
+    path: heredoc/POLICY.md
+  diagram:
+    source: incus-skills/skills-development
+    revision: 2.2
+    path: diagram-policy/POLICY.md
+
+references:
+  - Meta-Benjolin (Madaghiele et al., Organised Sound 30(3), Jan 2026)
+  - Space DJ (Magenta, Nov 2025)
+  - ACE-Step 1.5 (MIT, 4B DiT)
+  - Max Planck / Göttingen swing research (2019-2022)
+  - Leman & Naveda (samba movement-based perception)
+  - Eibensteiner (grammar-based procedural composition, 2018)
+  - EvoSkill (self-evolving agent framework, 2026)
+  - Reflexion (Shinn et al., 2023)
+  - Voyager (Wang et al., 2023)
+  - Gibson & Dworkin (cryptic genetic variation, 2004)
+  - Waddington (canalization, 1956)

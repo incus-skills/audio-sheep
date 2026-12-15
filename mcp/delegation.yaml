@@ -1,0 +1,48 @@
+# Profile Routing Configuration
+# Hermes advanced-delegation plugin: profile_routes backend.
+#
+# NOTE: Adding a new profile here is a topology change.
+# It adds a new axis of projection to this OE.
+# Update trace/CONTINUATION.md and core/ARCHITECTURE.md.
+#
+# Known limitation (Hermes issue #146318, Oct 2026):
+# Profile-routed subagents inherit the parent's toolset, not the target's.
+# Workaround: parent has no MCP servers. Children connect their own.
+
+delegation:
+  backend: profile_routes
+  profiles:
+    - name: analyst
+      description: >
+        Profile: feature geometry. Extracts features, induces grammars,
+        computes z-coordinates. Read-only audio access.
+      model: deep
+
+    - name: renderer
+      description: >
+        Profile: synthesis surface. Renders grammar instances to audio
+        via SuperCollider or ACE-Step. No analysis, no DJ control.
+      model: local-gpu
+
+    - name: performer
+      description: >
+        Profile: temporal trajectory. Controls Mixxx. Live performance,
+        transitions, stems, set planning.
+      model: fast
+
+    - name: navigator
+      description: >
+        Profile: topology. Manages the state space: VAE encode/decode,
+        cold storage, re-entry, topology change detection.
+      model: deep
+
+    - name: critic
+      description: >
+        Profile: coherence boundary. Evaluates rendered output.
+        Structural validity, crystallisation check, A/B comparison.
+      model: deep
+
+  default: analyst
+
+# Level 1 (development) tasks are NOT profile-routed.
+# They are handled by a separate coding agent with write access to MCP codebases.
